@@ -40,9 +40,8 @@ export const About = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left: Image */}
           <div
-            className={`relative transition-all duration-700 ${
-              isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
-            }`}
+            className={`relative transition-all duration-700 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
+              }`}
           >
             <div className="relative aspect-square max-w-md mx-auto">
               <div className="absolute inset-0 bg-gradient-to-br from-accent-cyan/20 to-accent-cyan-light/20 rounded-2xl blur-2xl" />
@@ -61,23 +60,22 @@ export const About = () => {
 
           {/* Right: Content */}
           <div
-            className={`space-y-8 transition-all duration-700 delay-200 ${
-              isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
-            }`}
+            className={`space-y-8 transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
+              }`}
           >
             <div className="space-y-4">
               <h2 className="text-accent-cyan">About Me</h2>
-              
+
               <p className="text-lg text-foreground/90 leading-relaxed">
-                I'm a Data Science graduate student at Northeastern University with over 3 years of 
-                professional experience at Bajaj Finserv in India, where I progressed from Data 
+                I'm a Data Science graduate student at Northeastern University with over 3 years of
+                professional experience at Bajaj Finserv in India, where I progressed from Data
                 Technology Trainee to Unit Manager.
               </p>
-              
+
               <p className="text-lg text-foreground/90 leading-relaxed">
-                I specialize in building production ML systems, credit risk modeling, and customer 
-                analytics. My work has generated over $1.2M in business impact through data-driven 
-                solutions.
+                I specialize in building production ML systems, credit risk modeling, and customer
+                analytics. I am passionate about leveraging data to solve real-world problems and
+                continuously learning new technologies.
               </p>
             </div>
 
@@ -86,9 +84,8 @@ export const About = () => {
               {metrics.map((metric, index) => (
                 <div
                   key={metric.label}
-                  className={`p-6 bg-secondary border border-border rounded-lg hover-lift transition-all ${
-                    isVisible ? "animate-scale-in" : "opacity-0"
-                  }`}
+                  className={`p-6 bg-secondary border border-border rounded-lg hover-lift transition-all ${isVisible ? "animate-scale-in" : "opacity-0"
+                    }`}
                   style={{ animationDelay: `${0.1 * index}s` }}
                 >
                   <div className="text-3xl md:text-4xl font-bold text-accent-cyan mb-2">

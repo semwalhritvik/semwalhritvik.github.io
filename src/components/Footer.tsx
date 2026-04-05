@@ -43,7 +43,7 @@ export const Footer = () => {
 
           {/* Last Updated */}
           <p className="text-sm text-muted-foreground">
-            Last updated: November 2024
+            Last updated: April 2026
           </p>
         </div>
       </div>
