@@ -17,14 +17,44 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "email-mcp-pipeline",
+    title: "Email Deduplication & MCP Notification Pipeline",
+    description: "Engineered a Python-based ETL pipeline to ingest 83,000+ unstructured Enron emails into a normalized SQLite database. Bypassed memory bottlenecks by implementing SQL-based pre-filtering and fuzzy similarity scoring to execute deduplication under 25 seconds. Built a custom Model Context Protocol (MCP) server using FastMCP and smtplib for automated notifications of duplicate emails. Steered Claude Code for boilerplate code generation via constraint-driven prompting and deployed a robust CLI orchestrator.",
+    thumbnail: "/projects/mcp-pipeline.jpg",
+    category: "data-engineering",
+    tags: ["Claude Code", "Python", "SQLite3", "FastMCP", "RapidFuzz", "Regex"],
+    impact: "Executed deduplication of 83,000+ emails under 25 seconds",
+    status: "Completed",
+    links: {
+      github: "https://github.com/semwalhritvik",
+    },
+    featured: true,
+    year: 2026,
+  },
+  {
+    id: "equity-research-assistant",
+    title: "Equity Research Assistant",
+    description: "Mitigated the high risk of LLM hallucinations in equity related financial analysis by building a reliable semantic retrieval system to extract source grounded and verifiable insights in natural language from multimodal financial news. Architected a containerized RAG pipeline using LangChain and FAISS, utilizing the RAGAS evaluation framework to optimize chunking strategies and maximize context precision and answer relevance.",
+    thumbnail: "/projects/equity-rag.png",
+    category: "applied-ml",
+    tags: ["Python", "Docker", "LangChain", "LangExtract", "FAISS", "OpenAI", "RAGAS", "Streamlit"],
+    impact: "Maximized context precision and answer relevance for financial queries",
+    status: "Completed",
+    links: {
+      github: "https://github.com/semwalhritvik/equity-research-assistant",
+    },
+    featured: true,
+    year: 2025,
+  },
+  {
     id: "shifthappens-ml-observability",
     title: "ShiftHappens - ML Observability Platform",
-    description: "Designed a lightweight observability platform to detect silent model degradation and data drift in production ML systems, addressing the lack of affordable monitoring solutions for SMEs. Engineered a serverless GCP ingestion pipeline with one-click closed-loop remediation via Airflow and Vertex AI.",
+    description: "Addressed the lack of affordable ML models monitoring for SMEs by designing a lightweight observability platform to detect silent model degradation and data drift in production environments. Engineered a serverless GCP ingestion pipeline and one click closed-loop remediation system via Airflow and Vertex AI, successfully detecting distribution shifts above 20% and reducing Mean Time to Recovery.",
     thumbnail: "/projects/algorhythm.png",
     category: "applied-ml",
-    tags: ["MLOps", "GCP", "Airflow", "Vertex AI", "Streamlit", "Data Drift Detection"],
-    impact: "Detects distribution shifts >20% and reduces Mean Time to Recovery",
-    status: "In Progress",
+    tags: ["GCP", "Terraform", "Streamlit", "REST APIs", "Airflow", "Vertex AI", "BigQuery"],
+    impact: "Detects distribution shifts above 20% and reduces Mean Time to Recovery",
+    status: "Completed",
     links: {
       github: "https://github.com/semwalhritvik/shift-happens",
     },
@@ -42,21 +72,6 @@ export const projects: Project[] = [
     status: "Completed",
     links: {
       github: "https://github.com/semwalhritvik/eeg-challenge",
-    },
-    featured: true,
-    year: 2025,
-  },
-  {
-    id: "equity-research-assistant",
-    title: "Equity Research Assistant",
-    description: "Built a reliable semantic retrieval system to extract source-grounded, verifiable insights from multimodal financial news, mitigating hallucination risks in equity-related financial analysis. Architected a containerized RAG pipeline using LangChain and FAISS with RAGAS evaluation to optimize chunking strategies.",
-    thumbnail: "/projects/equity-rag.png",
-    category: "applied-ml",
-    tags: ["RAG", "LangChain", "FAISS", "Docker", "OpenAI", "RAGAS", "Streamlit"],
-    impact: "Maximized context precision and answer relevance for financial queries",
-    status: "Completed",
-    links: {
-      github: "https://github.com/semwalhritvik/equity-research-assistant",
     },
     featured: true,
     year: 2025,
@@ -136,36 +151,6 @@ export const projects: Project[] = [
     featured: false,
     year: 2022,
   },
-  // {
-  //   id: "healthcare-readmission",
-  //   title: "Healthcare Readmission Prediction",
-  //   description: "Built a comprehensive risk stratification system using ensemble models and survival analysis to predict hospital readmissions, utilizing SHAP values for clinical interpretability.",
-  //   thumbnail: "/projects/healthcare.jpg",
-  //   category: "healthcare",
-  //   tags: ["XGBoost", "SHAP", "Survival Analysis", "Apache Spark", "PostgreSQL"],
-  //   impact: "Achieved 87% AUC for 30-day readmission prediction on 50K+ records",
-  //   status: "Completed",
-  //   links: {
-  //     github: "https://github.com/semwalhritvik",
-  //   },
-  //   featured: false,
-  //   year: 2025,
-  // },
-  // {
-  //   id: "ecommerce-growth",
-  //   title: "E-commerce Customer Analytics",
-  //   description: "Developed an integrated growth platform implementing RFM segmentation, churn prediction, and dynamic pricing algorithms to optimize customer lifecycle and retention.",
-  //   thumbnail: "/projects/ecommerce.jpg",
-  //   category: "marketing",
-  //   tags: ["XGBoost", "RFM Analysis", "A/B Testing", "CLV Modeling", "Apache Airflow"],
-  //   impact: "92% churn prediction accuracy and 18% retention improvement",
-  //   status: "Completed",
-  //   links: {
-  //     github: "https://github.com/semwalhritvik",
-  //   },
-  //   featured: false,
-  //   year: 2025,
-  // },
 ];
 
 export const categories = [

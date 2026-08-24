@@ -11,40 +11,40 @@ export interface SkillCategory {
 
 export const skillsData: SkillCategory[] = [
   {
-    category: "Languages & Tools",
+    category: "Languages & Libraries",
     skills: [
       { name: "Python", level: 95, icon: "code" },
       { name: "SQL", level: 90, icon: "database" },
-      { name: "R", level: 75, icon: "bar-chart" },
-      { name: "Git", level: 85, icon: "git-branch" },
+      { name: "Pandas/NumPy", level: 90, icon: "table" },
+      { name: "Scikit-learn", level: 85, icon: "brain" },
+      { name: "PyTorch/TensorFlow", level: 80, icon: "cpu" },
     ],
   },
   {
-    category: "ML & Data Science",
+    category: "LLM & Retrieval Systems",
     skills: [
-      { name: "Scikit-learn", level: 90, icon: "brain" },
-      { name: "TensorFlow", level: 80, icon: "cpu" },
-      { name: "PyTorch", level: 85, icon: "zap" },
-      { name: "Pandas", level: 95, icon: "table" },
-      { name: "NLTK", level: 80, icon: "message-square" },
+      { name: "LangChain", level: 90, icon: "link" },
+      { name: "OpenAI API", level: 90, icon: "zap" },
+      { name: "Hugging Face", level: 85, icon: "box" },
+      { name: "FAISS/Chroma", level: 80, icon: "database" },
     ],
   },
   {
-    category: "Cloud & Big Data",
+    category: "Statistical & ML Methods",
     skills: [
-      { name: "Azure", level: 85, icon: "cloud" },
-      { name: "Databricks", level: 90, icon: "database" },
-      { name: "Spark", level: 80, icon: "activity" },
-      { name: "MLflow", level: 75, icon: "trending-up" },
+      { name: "A/B Testing", level: 85, icon: "bar-chart" },
+      { name: "Ensemble Models", level: 90, icon: "git-branch" },
+      { name: "Time Series", level: 85, icon: "activity" },
+      { name: "NLP", level: 90, icon: "message-square" },
     ],
   },
   {
-    category: "Soft Skills",
+    category: "Data Eng. & MLOps",
     skills: [
-      { name: "Leadership", level: 90, icon: "users" },
-      { name: "Communication", level: 90, icon: "message-circle" },
-      { name: "Cross-functional Collaboration", level: 90, icon: "handshake" },
-      { name: "Problem Solving", level: 95, icon: "lightbulb" },
+      { name: "Databricks/PySpark", level: 90, icon: "cloud" },
+      { name: "Azure/GCP", level: 85, icon: "server" },
+      { name: "Apache Airflow", level: 80, icon: "wind" },
+      { name: "Docker", level: 85, icon: "hard-drive" },
     ],
   },
 ];
