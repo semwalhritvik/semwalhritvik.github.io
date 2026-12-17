@@ -42,13 +42,13 @@ export default function Navbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-          <button type="button" onClick={openTour} className="btn-ghost hidden md:inline-flex">
+          <button type="button" onClick={() => openTour("navbar")} className="btn-ghost hidden md:inline-flex">
             <Zap size={14} className="text-cerulean" /> Quick Tour
           </button>
           <a href="/resume.pdf" className="btn-ghost hidden md:inline-flex" download onClick={() => track("cv_download", { source: "navbar" })}>
             <FileDown size={14} /> Download CV (PDF)
           </a>
-          <button type="button" onClick={openAssistant} className="btn-solid">
+          <button type="button" onClick={() => openAssistant("navbar")} className="btn-solid">
             <Sparkles size={14} /> Ask AI Assistant
           </button>
         </div>

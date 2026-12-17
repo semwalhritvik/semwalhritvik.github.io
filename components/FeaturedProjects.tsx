@@ -179,7 +179,7 @@ export default function FeaturedProjects() {
 
               <div className="mt-auto flex flex-wrap gap-2 pt-8">
                 {c.links.map((l) => (
-                  <ActionLink key={l.key} href={l.href} onTrack={() => track("project_click", { project: c.id, link: l.key })}>
+                  <ActionLink key={l.key} href={l.href} onTrack={() => track("project_click", { project: c.title, linkType: l.type })}>
                     {l.label}
                   </ActionLink>
                 ))}

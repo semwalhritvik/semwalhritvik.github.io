@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { trackChannelSwitched, type ChannelName } from "@/lib/analytics";
 
 /* -------------------------------------------------------------------------- */
 /*  Types                                                                      */
@@ -474,6 +475,8 @@ const CHANNELS = [
   { id: "CH 03", name: "HACKER NEWS", create: createHackerNews },
 ] as const;
 
+const CHANNEL_LABELS: ChannelName[] = ["Bluesky", "Wikipedia", "Hacker News"];
+
 const EMPTY: Snap = { mode: "connecting", count: 0, unit: "CONNECTING", metrics: [], insight: "Tuning in…" };
 
 /* -------------------------------------------------------------------------- */
@@ -849,7 +852,12 @@ export default function NlpSignalTuner() {
     if (e.pointerType === "mouse") resume();
   };
 
-  const cycle = () => setCh((c) => (c + 1) % CHANNELS.length);
+  const switchTo = (i: number) => {
+    if (i === ch) return;
+    setCh(i);
+    trackChannelSwitched(CHANNEL_LABELS[i]);
+  };
+  const cycle = () => switchTo((ch + 1) % CHANNELS.length);
   const sim = snap.mode === "simulated";
   const status = paused
     ? { dot: "bg-cerulean", text: "⏸ INSPECTING", cls: "text-cerulean" }
@@ -871,7 +879,7 @@ export default function NlpSignalTuner() {
               key={c.id}
               role="tab"
               aria-selected={i === ch}
-              onClick={() => setCh(i)}
+              onClick={() => switchTo(i)}
               className={`border-b pb-1 font-mono text-[10.5px] tracking-[0.14em] transition-colors ${
                 i === ch ? "border-cerulean text-ink" : "border-transparent text-white/40 hover:text-white/70"
               }`}

@@ -21,7 +21,7 @@ export interface CaseStudy {
   /** Rest of the problem statement: what was built / how it was evaluated. */
   note: string;
   pipeline: PipelineNode[];
-  links: { label: string; href: string; key: string }[];
+  links: { label: string; href: string; key: string; type: "Live" | "GitHub" | "Notebook" }[];
   /** Short resume line. */
   resume: string;
 }
@@ -45,8 +45,8 @@ export const caseStudies: CaseStudy[] = [
       { n: "05", label: "Streamlit Observability UI", specs: ["Drift status in one view", "Triggers remediation"] },
     ],
     links: [
-      { key: "github", label: "GitHub", href: `${GH}/shift-happens` },
-      { key: "architecture", label: "Live App / Architecture ↗", href: `${GH}/shift-happens/blob/main/Model-Deployment/README.md` },
+      { key: "github", type: "GitHub", label: "GitHub", href: `${GH}/shift-happens` },
+      { key: "architecture", type: "Live", label: "Live App / Architecture ↗", href: `${GH}/shift-happens/blob/main/Model-Deployment/README.md` },
     ],
     resume:
       "Serverless GCP observability platform with 1-click closed-loop Vertex AI retraining; detects >20% distribution shifts and cuts Mean Time to Recovery.",
@@ -70,8 +70,8 @@ export const caseStudies: CaseStudy[] = [
       { n: "05", label: "Qini / AUUC & Airflow", specs: ["Targeting judged by Qini and AUUC", "Orchestrated with Airflow"] },
     ],
     links: [
-      { key: "github", label: "GitHub", href: `${GH}/uplift-modeling` },
-      { key: "notebook", label: "Notebook ↗", href: `${GH}/uplift-modeling/blob/main/criteo-uplift-modelling.ipynb` },
+      { key: "github", type: "GitHub", label: "GitHub", href: `${GH}/uplift-modeling` },
+      { key: "notebook", type: "Notebook", label: "Notebook ↗", href: `${GH}/uplift-modeling/blob/main/criteo-uplift-modelling.ipynb` },
     ],
     resume:
       "CUPED-adjusted uplift modeling (LightGBM T-Learner) on ~14M Criteo rows, evaluated with Qini/AUUC; cut lift confidence interval width by 16%.",
@@ -93,7 +93,7 @@ export const caseStudies: CaseStudy[] = [
       { n: "04", label: "Time-Series Forecaster", specs: ["Short-horizon demand forecast"] },
       { n: "05", label: "Live Forecast Dashboard", specs: ["Continuously updated revenue projection"] },
     ],
-    links: [{ key: "github", label: "GitHub", href: `${GH}/streaming-revenue-forecasting` }],
+    links: [{ key: "github", type: "GitHub", label: "GitHub", href: `${GH}/streaming-revenue-forecasting` }],
     resume:
       "End-to-end streaming ingestion and time-series forecasting pipeline for live, short-horizon revenue projection.",
   },

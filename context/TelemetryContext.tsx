@@ -1,5 +1,6 @@
 "use client";
 
+import { trackCvDownloaded, trackProjectClicked, type LinkType } from "@/lib/analytics";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 export type TelemetryEvent = "project_click" | "cv_download";
@@ -11,43 +12,13 @@ type Counts = { clicks: number; cv: number };
 type Ctx = {
   clicks: number;
   cvDownloads: number;
-  track: (event: TelemetryEvent, props?: Record<string, string>) => void;
+  /** project_click: `project` + `linkType`; cv_download: `source`. */
+  track: (event: TelemetryEvent, props?: { project?: string; linkType?: LinkType; source?: string }) => void;
 };
 
 const TelemetryContext = createContext<Ctx | null>(null);
 
 const dayKey = () => `pf-telemetry-${new Date().toISOString().slice(0, 10)}`;
-
-function distinctId() {
-  try {
-    let id = localStorage.getItem("pf-distinct-id");
-    if (!id) {
-      id = crypto.randomUUID();
-      localStorage.setItem("pf-distinct-id", id);
-    }
-    return id;
-  } catch {
-    return "anonymous";
-  }
-}
-
-/** Optional forwarding to PostHog (cloud or self-hosted) via its public capture endpoint. */
-function forwardToPostHog(event: TelemetryEvent, props: Record<string, string>) {
-  const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-  if (!key) return;
-  const host = (process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/$/, "");
-  fetch(`${host}/capture/`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    keepalive: true,
-    body: JSON.stringify({
-      api_key: key,
-      event,
-      distinct_id: distinctId(),
-      properties: { ...props, $current_url: window.location.href },
-    }),
-  }).catch(() => {});
-}
 
 export function TelemetryProvider({ children }: { children: React.ReactNode }) {
   const [counts, setCounts] = useState<Counts>({ clicks: 0, cv: 0 });
@@ -71,7 +42,8 @@ export function TelemetryProvider({ children }: { children: React.ReactNode }) {
       }
       return next;
     });
-    forwardToPostHog(event, props);
+    if (event === "cv_download") trackCvDownloaded(props.source ?? "unknown");
+    else trackProjectClicked(props.project ?? "unknown", props.linkType ?? "GitHub");
   }, []);
 
   const value = useMemo<Ctx>(

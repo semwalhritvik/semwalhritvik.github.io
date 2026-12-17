@@ -64,7 +64,7 @@ export default function MicroAppsSection() {
                     href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => track("project_click", { project: a.title, link: "github" })}
+                    onClick={() => track("project_click", { project: a.title, linkType: "GitHub" })}
                     className={btn}
                   >
                     GitHub ↗

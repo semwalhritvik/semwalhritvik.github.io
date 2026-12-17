@@ -99,3 +99,10 @@ Give this repo a star! It doesn't cost you anything, but it makes me feel like a
 Built with 💙 and way too much caffeine by Hritvik Semwal
 
 *Last updated: When I finally got the navbar scroll effect working perfectly*
+
+## 📈 Analytics (PostHog)
+
+1. In your repo go to **Settings → Secrets and variables → Actions** and add `NEXT_PUBLIC_POSTHOG_KEY` (your PostHog project API key) and, optionally, `NEXT_PUBLIC_POSTHOG_HOST` (default `https://us.i.posthog.com`; use `https://eu.i.posthog.com` for EU Cloud).
+2. Re-run the **Deploy static content to Pages** workflow: the keys are baked in at build time, so tracking only activates on the next deploy. Without them the site builds and runs with analytics off.
+
+Events: `$pageview`, `channel_switched`, `project_clicked`, `cv_downloaded`, `ai_assistant_opened`, `quick_tour_started`. For local testing, put the same variables in `.env.local`.

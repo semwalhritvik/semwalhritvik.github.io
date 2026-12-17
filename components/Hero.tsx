@@ -40,7 +40,7 @@ export default function Hero() {
             <a href="#featured-projects" className="btn-solid px-5 py-2 text-sm">
               Explore Work
             </a>
-            <button type="button" onClick={openTour} className="btn-ghost px-5 py-2 text-sm">
+            <button type="button" onClick={() => openTour("hero")} className="btn-ghost px-5 py-2 text-sm">
               Quick Tour ▸
             </button>
             <span className="ml-1 flex items-center gap-3 font-mono text-[11.5px] text-white/50">

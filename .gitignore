@@ -28,3 +28,6 @@ dist-ssr
 dist
 next-env.d.ts
 *.tsbuildinfo
+
+# local env (PostHog keys etc.)
+.env*.local

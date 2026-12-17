@@ -1,13 +1,14 @@
 "use client";
 
+import { trackAiAssistantOpened, trackQuickTourStarted } from "@/lib/analytics";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 type Ctx = {
   tourOpen: boolean;
   assistantOpen: boolean;
-  openTour: () => void;
+  openTour: (source?: string) => void;
   closeTour: () => void;
-  openAssistant: () => void;
+  openAssistant: (source?: string) => void;
   closeAssistant: () => void;
 };
 
@@ -17,11 +18,13 @@ export function UiProvider({ children }: { children: React.ReactNode }) {
   const [tourOpen, setTour] = useState(false);
   const [assistantOpen, setAssistant] = useState(false);
 
-  const openTour = useCallback(() => {
+  const openTour = useCallback((source?: string) => {
+    trackQuickTourStarted(typeof source === "string" ? source : "unknown");
     setAssistant(false);
     setTour(true);
   }, []);
-  const openAssistant = useCallback(() => {
+  const openAssistant = useCallback((source?: string) => {
+    trackAiAssistantOpened(typeof source === "string" ? source : "navbar");
     setTour(false);
     setAssistant(true);
   }, []);

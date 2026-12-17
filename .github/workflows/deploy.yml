@@ -35,6 +35,10 @@ jobs:
         
       - name: Build
         run: npm run build
+        env:
+          # Optional: analytics stay off when these secrets are not set.
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
+          NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
         
       - name: Setup Pages
         uses: actions/configure-pages@v4
